@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 pt-3">
+
+    <!-- 👤 Receiver Profile -->
+    <div class="d-flex align-items-center pb-2 mb-3 mt-5">
+        <h4 class="mb-0">@{{ receiver.username }}</h4>
+    </div>
+
+    <!-- 💬 Chat Box -->
+    <div id="chatBox" class="border rounded p-3 mb-3" style="height: 550px; overflow-y: auto;">
+        {% for message in all_messages %}
+            {% if message.sender == request.user %}
+                <!-- Sent -->
+                <div class="text-end mb-2">
+                    <div class="d-inline-block bg-success text-white rounded p-2 px-3">
+                        {{ message.content }}
+                    </div><br>
+                    <small class="text-muted">{{ message.timestamp|timesince }} ago</small>
+                </div>
+            {% else %}
+                <!-- Received -->
+                <div class="text-start mb-2">
+                    <div class="d-inline-block bg-light border rounded p-2 px-3">
+                        {{ message.content }}
+                    </div><br>
+                    <small class="text-muted">{{ message.timestamp|timesince }} ago</small>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- ✍️ Send Message -->
+    <form id="messageForm" method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+            {{ form.content }}
+            <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+    </form>
+</div>
+<style>
+    footer{
+        display: none;
+    }
+</style>
+<!-- 🔁 Auto Refresh Only When Needed -->
+<script>
+    const chatBox = document.getElementById('chatBox');
+    let lastMessageId = {{ all_messages.last.id|default:0 }};
+
+    // 👇 Scroll to bottom on load
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // 🔁 Check for new messages every 3 seconds
+    setInterval(() => {
+        fetch("{% url 'check_new_messages' receiver.username %}")
+            .then(res => res.json())
+            .then(data => {
+                if (data.message_id > lastMessageId) {
+                    location.reload(); // 👈 Reload only when new message comes
+                }
+            });
+    }, 3000);
+
+    // ✉️ Submit on Enter key
+    const form = document.getElementById("messageForm");
+    const input = form.querySelector("textarea, input");
+
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            form.submit();
+        }
+    });
+</script>
+
+
+{% endblock %}

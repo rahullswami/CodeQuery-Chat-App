@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static '/Quora.css' %}">
+    <link rel="icon" href="{% static '/img/logo.jpeg' %}">
+    <style>
+        .navbar-custom {
+            background-color: #CCFF66;
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link,
+        .navbar-custom .bi {
+            color: black !important;
+            font-weight: 600;
+        }
+
+
+        .navbar-custom .nav-link:hover {
+            color: red !important;
+        }
+
+        .navbar-brand img {
+            height: 35px;
+            width: 35px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .search-input {
+            border: none;
+            background-color: #e6ffb3;
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 200px;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 5px #99cc33;
+            background-color: white;
+        }
+
+        .search-icon {
+            color: black;
+            font-size: 1.2rem;
+            margin-left: -30px;
+        }
+
+        .footer-text {
+            color: black;
+            font-family: sans-serif;
+        }
+
+
+
+        .top-navbar {
+            background-color: #ccff66;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .plus-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: white;
+            font-size: 2rem;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+   
+
+        .submit-btn {
+            background-color: #CCFF66;
+
+        }
+        .submit-not{
+            background-color: none;
+            border: 1px solid #CCFF66;
+
+        }
+
+        .submit-btn:hover {
+            background-color: #99cc33;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: #b92b27;
+            padding: 0;
+            margin: 0;
+        }
+
+        .profile-user {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border: 4px solid #4CAF50;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+
+        .profile-pic-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: auto;
+        }
+
+        .profile-pic-label {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            border: 4px solid #4CAF50;
+        }
+
+        .profile-pic-label img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .profile-pic-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            font-size: 24px;
+        }
+
+        .overlay {
+            opacity: 1;
+        }
+
+        .btn-save {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #preview {
+            filter: blur(5px);
+        }
+
+
+
+
+        .question-header {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* space between image and title */
+    margin-bottom: 10px;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+.profile-que{
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+
+.question-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+.list-group-item:hover {
+    background-color: #CCFF66;/* Light gray background on hover */
+    cursor: pointer; /*
+ Change cursor to pointer */
+ padding: 5px;
+
+
+}
+
+.image-container {
+    width: 100%;
+    height: 100px; /* You can adjust the height */
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.image-container img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+.bg-dark{
+    background-color: #ccff6665 !important;
+    color: black;
+}
+
+
+.card-hover {
+    position: relative;
+    transition: box-shadow 0.3s ease-in-out;
+    /* background-color: #e6f7c6 ; */
+    border: none;
+}
+.card-hover:hover {
+    transition: 0.3s ease-in-out;
+    background-color: #CCFF66; /* light green glow */
+}
+
+.card-hover a.stretched-link {
+    position: absolute;
+    inset: 0; /* fills entire card */
+    z-index: 1;
+    text-decoration: none;
+}
+
+.answer-user{
+    margin-left: 10px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar top-navbar navbar-custom navbar-expand-lg navbar-dark ">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="{% static 'img/logo.jpeg' %}" alt="Logo">
+                <span>Code</span><span style="color: rgb(196, 3, 3);">Query</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'following' %}">Following</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="{% url 'spaces' %}">Spaces</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <!-- <a class="nav-link" href="{% url 'notification' %}">Notifications</a> -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                    </li>
+                </ul>
+                <!-- Search -->
+                <form class="d-flex align-items-center" role="search">
+                    <input class="search-input" type="search" placeholder="Search..." name="search">
+                    <i class="fas fa-search search-icon"></i>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+
+
+    <!-- Footer -->
+    <footer class="navbar-custom text-white footer py-3 mt-5 mt-4">
+        <div class="container text-center">
+            <p class="footer-text">&copy; 2025 CodeQuery. All rights reserved.</p>
+            <p class="footer-text">Follow us on:
+                <a href="#" class="text-black ms-2"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-black ms-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-black ms-2"><i class="fab fa-instagram"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Quora.js' %}"></script>
+    <script>
+        function loadPreview(event) {
+            const preview = document.getElementById('preview');
+            preview.src = URL.createObjectURL(event.target.files[0]);
+            preview.onload = () => URL.revokeObjectURL(preview.src);
+        }
+    </script>
+</body>
+
+</html>

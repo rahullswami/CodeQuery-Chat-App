@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- 🚀 Stylish Carousel Section -->
+    {% if spaces %}
+    <div id="spaceCarousel" class="carousel slide mb-5 rounded shadow-lg overflow-hidden" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            {% for i in spaces %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                {% if i.images.all %}
+                {% with i.images.all.0 as img %}
+                <div class="position-relative">
+                    <img src="{{ img.image.url }}" class="d-block w-100" style="height: 420px; object-fit: cover;">
+                    <div class="carousel-caption text-start p-4" style="background: rgba(0,0,0,0.4); border-radius: 10px;">
+                        <h2 class="fw-bold text-light">{{ i.name }}</h2>
+                        <p class="text-light">{{ i.description|truncatechars:90 }}</p>
+                        <a href="{% url 'collage_view' i.id %}" class="btn btn-outline-light btn-sm py-2 px-4">View</a>
+                    </div>
+                </div>
+                {% endwith %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#spaceCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#spaceCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+    {% endif %}
+
+    <!-- 🧊 Interactive Rounded Image Cards -->
+    <div class="row g-4">
+        {% for i in spaces %}
+        <div class="col-md-6 col-lg-3">
+            <div class="position-relative hover-card rounded overflow-hidden">
+                <a href="{% url 'collage_view' i.id %}" class="stretched-link"></a>
+
+                {% if i.images.all %}
+                {% with i.images.all.0 as img %}
+                <img src="{{ img.image.url }}" alt="{{ i.name }}" class="img-fluid object-fit-cover w-100 rounded-circle mx-auto d-block" style="height: 250px; width: 250px; transition: transform 0.3s;">
+                {% endwith %}
+                {% else %}
+                <img src="/static/img/default.jpg" class="img-fluid rounded-circle" style="height: 250px; width: 250px;">
+                {% endif %}
+
+                <div class="hover-details text-white text-center p-3">
+                    <h4>{{ i.name|truncatechars:30}}</h4>
+                    <p class="mb-1"><small>{{ i.created_at|date:"F d, Y" }}</small></p>
+                    <p>{{ i.description|truncatechars:50 }}</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{% url 'collage_view' i.id %}" class="btn btn-outline-light btn-sm">View</a>
+                        {% if request.user.is_staff %}
+                        <a href="{% url 'delete_space' i.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 🎨 Custom CSS Styling -->
+<style>
+    .hover-card {
+        text-align: center;
+        transition: transform 0.4s ease;
+        position: relative;
+        height: 260px;
+        width: 260px;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    .hover-card:hover {
+        transform: scale(1.03);
+    }
+
+    .hover-details {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.63);
+        opacity: 0;
+        transition: 0.4s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hover-card:hover .hover-details {
+        opacity: 1;
+    }
+
+    .carousel-caption {
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+
+<style>
+    .service-item .p-4 img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .service-item .p-4 img:hover {
+        transform: scale(1.03);
+    }
+
+    .slideInDown input {
+        background-color: rgb(238, 238, 238);
+    }
+
+    .service-heading {
+        background-color: white;
+        display: inline-block;
+        padding: 0 12px;
+    }
+</style>
+
+<!-- Services Section Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title text-primary text-center service-heading">Services</h6>
+            <h1 class="mb-5">Our Services</h1>
+        </div>
+
+        <!-- About Section -->
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="position-relative h-100">
+                    <img class="img-fluid w-100 h-100 rounded shadow" 
+                         src="{{ collages.images.first.image.url }}" 
+                         alt="{{ collages.name }}" 
+                         style="object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <h6 class="section-title text-primary pe-3 service-heading">About Us</h6>
+                <h1 class="mb-4">Welcome to <span class="text-primary">{{ collages.name }}</span></h1>
+                <p class="mb-4">{{ collages.description}}</p>
+                <div class="row gy-2 gx-4 mb-4">
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>{{collages.created_at}}</p></div>
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>Gmail</p></div>
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>principle name</p></div>
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>Address</p></div>
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>total student</p></div>
+                    <div class="col-sm-6"><p><i class="fa fa-arrow-right text-primary me-2"></i>24/7 Service</p></div>
+                </div>
+                <a class="btn btn-primary py-3 px-5 mt-2" href="{% url 'admission' %}">Admission</a>
+            </div>
+        </div>
+
+        <!-- Images Grid -->
+        <div class="row g-4 my-5">
+            {% for image in collages.images.all %}
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="service-item rounded pt-3 shadow-sm">
+                    <div class="p-4 text-center">
+                        <a href="{{ image.image.url }}" target="_blank">
+                            <img src="{{ image.image.url }}" alt="{{ collages.name }}">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+<!-- Services Section End -->
+
+
+
+{% endblock %}

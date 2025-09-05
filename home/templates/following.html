@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Main Content -->
+<div class="container my-4">
+    <h2 class="text-center mb-4">Following</h2>
+    <div class="row">
+        <!-- Followed Topics Section -->
+        <div class="col-lg-6">
+            <div class="p-3 bg-white shadow rounded mb-4">
+                <h4>Followed Users</h4>
+                <ul class="list-unstyled">
+                    {% for follow in followed_users %}
+                    <li class="d-flex align-items-center mb-3">
+                    
+                        <div class="following-user-block me-3">
+                            {% if follow.following.userimage and follow.following.userimage.image %}
+                                <img src="{{ follow.following.userimage.image.url }}" class="profile-img" alt="{{ follow.following.username }}">
+                            {% else %}
+                                <img src="/static/img/logo.jpeg" class="profile-img" alt="Default Profile">
+                            {% endif %}
+                        </div>
+                    
+                        <div>
+                            <strong>{{ follow.following.username }}</strong>
+                            <p class="mb-0">{{ follow.following.first_name }} {{ follow.following.last_name }}</p>
+                            <form action="{% url 'unfollow' follow.following.id %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-primary mt-1">Unfollow</button>
+                            </form>
+                        </div>
+                    </li>
+                    {% endfor %}
+                    
+                </ul>
+            </div>
+        </div>
+
+        <!-- Suggested People Section -->
+        <div class="col-lg-6">
+            <div class="p-3 bg-white shadow rounded">
+                <h4>Suggested People</h4>
+                <ul class="list-unstyled">
+                    {% for user in suggested_users %}
+                    <li class="d-flex align-items-center mb-3">
+                        {% if user.userimage and user.userimage.image %}
+                            <img src="{{ user.userimage.image.url }}" class="profile-img me-3" alt="{{ user.username }}">
+                        {% else %}
+                            <img src="/static/img/logo.jpeg" class="profile-img me-3" alt="Default Profile">
+                        {% endif %}
+                    
+                        <div>
+                            <strong>{{ user.username }}</strong>
+                            <p class="mb-0">{{ user.first_name }} {{ user.last_name }}</p>
+                            <form action="{% url 'follow' user.id %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-primary mt-1">Follow</button>
+                            </form>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

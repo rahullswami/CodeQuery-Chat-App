@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="text-center mb-4">{{ profile_user.username }}'s Profile</h2>
+    <div class="row">
+        <!-- Left Sidebar -->
+        <div class="col-lg-4">
+            <div class="card shadow text-center">
+                <div class="card-header">
+                    {% if profile_user.userimage and profile_user.userimage.image %}
+                    <img class="profile-user profile-none" src="{{ profile_user.userimage.image.url }}" alt="Profile">
+                    {% else %}
+                    <img class="profile-user profile-none" src="/static/img/logo.jpeg" alt="Default Image">
+                    {% endif %}
+
+                    {% if request.user.is_staff %}
+                    <img class="profile-user" src="/static/img/logo.jpeg" alt="Default Image">
+                    <style>
+                        .profile-none {
+                            display: none;
+                        }
+                    </style>
+                    {% endif %}
+
+                </div>
+                <div class="card-body d-flex justify-content-center">
+                    <h5 class="card-title mt-1" style="margin-right: 10px;"><b>{{ profile_user.username }}</b></h5>
+                    {% if user != profile_user %}
+                    {% if profile_user.id %}
+                    <form action="{% url 'follow' profile_user.id %}" method="post">
+                        {% csrf_token %}
+                        {% if is_following %}
+                        <button type="submit" formaction="{% url 'unfollow' profile_user.id %}"
+                            class="btn submit-not">Unfollow</button>
+                        {% else %}
+                        <button type="submit" class="btn submit-btn">Follow</button>
+                        {% endif %}
+                    </form>
+                    {% endif %}
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <div class="card mt-3 shadow">
+                <div class="card-body text-center">
+                    <!-- Profile Page -->
+                    {% if user != profile_user %}
+                    {% if request.user != profile_user %}
+                    <a href="{% url 'send_message' profile_user.username %}" class="btn submit-btn">Send Message</a>
+                    {% endif %}
+                    {% endif %}                   
+
+                    {% if request.user == profile_user %}
+                    <a href="{% url 'logout' %}" class="btn btn-light text-danger">+ Logout</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Main Section -->
+        <div class="col-lg-8">
+            <!-- Status Card -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h5>Status</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Questions Asked:</strong> {{ user_questions.count }}</li>
+                        <li><strong>Followers:</strong> {{ follower_count }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Questions Card -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h5>Questions</h5>
+                    {% for question in user_questions %}
+                    <div class="mb-3">
+                        <h6>{{ question.title }}</h6>
+                        <p>{{ question.content }}</p>
+                        {% if question.image %}
+                        <img src="{{ question.image.url }}" style="max-width:100px;">
+                        {% endif %}
+                        <p>Posted: {{ question.created_at }}</p>
+                        <hr>
+                    </div>
+                    {% empty %}
+                    <p>No questions found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Answers Card -->
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>Answers</h5>
+                    {% for answer in user_answers %}
+                    <div class="mb-3">
+                        <p><strong>Answer to:</strong> {{ answer.question.title }}</p>
+                        <p>{{ answer.content }}</p>
+                        <p>Answered: {{ answer.created_at }}</p>
+                        <hr>
+                    </div>
+                    {% empty %}
+                    <p>No answers found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
